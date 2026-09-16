@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="../../../css/theme.css" />
   <link rel="stylesheet" href="../../../css/practice.css" />
 </head>
-<body class="premium" data-page="practice-lesen-toc">
+<body class="premium" data-page="practice-lesen-toc" data-skill="lesen">
 
   <div class="aurora" aria-hidden="true">
     <span class="a1"></span>
@@ -51,15 +51,14 @@
       <h1 style="margin: 6px 0 2px;">Lesen</h1>
       <p style="font-style: italic; color: var(--text-muted); margin: 0 0 12px;">Reading</p>
       <p class="unit-intro">
-        Work through these in order — they get harder as you go. Read each German
-        text once without stopping and without looking anything up, even where
-        you only half understand it. Then open the Wortschatz and read it again.
-        Only check the English translation when you have already answered the
-        questions.
+        The units get harder as you go, so take them in order. Read each German
+        text once straight through without looking anything up, even where you
+        only half understand it. Then read it again with the Wortschatz, answer
+        the tasks, and check yourself against the English at the end.
       </p>
     </section>
 
-    <div id="lesen-index"></div>
+    <div id="unit-index"></div>
 
   </main>
 
@@ -76,39 +75,7 @@
   <script src="../../../js/practice.js"></script>
   <script src="../../../js/ui.js"></script>
   <script>
-    (function () {
-      var host = document.getElementById("lesen-index");
-      var done = DE_PRACTICE.results();
-      var html = "";
-
-      LESEN_GRUPPEN.forEach(function (g) {
-        var units = LESEN_UNITS.filter(function (u) { return u.gruppe === g.key; });
-        if (!units.length) return;
-
-        html +=
-          '<section class="unit-group"><h2>' + g.titel +
-          ' <span style="font-weight:400;font-style:italic;color:var(--text-muted);font-size:0.75em;">' +
-          g.unter + "</span></h2><p>" + g.text + '</p><div class="unit-list">';
-
-        units.forEach(function (u, i) {
-          var r = done[u.id];
-          html +=
-            '<a class="unit-item" href="unit.html?u=' + u.id + '">' +
-            '<div class="u-top"><span class="u-nr">' + u.id + "</span>" +
-            "<span>" + u.aufgaben.length + " Aufgaben</span>" +
-            (r ? '<span class="u-done">&#10003; ' + r.r + "/" + r.t + "</span>" : "") +
-            '<span class="stufe">' + "●".repeat(u.stufe) + "○".repeat(3 - u.stufe) + "</span>" +
-            "</div>" +
-            "<h3>" + u.title + "</h3>" +
-            '<div class="u-focus">' + u.focus + "</div>" +
-            "</a>";
-        });
-
-        html += "</div></section>";
-      });
-
-      host.innerHTML = html;
-    })();
+    document.getElementById("unit-index").innerHTML = DE_PRACTICE.renderIndex("lesen");
   </script>
 </body>
 </html>
