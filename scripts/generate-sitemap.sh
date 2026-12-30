@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-BASE="https://merikaboss.github.io/deutsch-ecke-merikaboss"
+BASE="https://merikalx.github.io/deutsch-ecke-merikalx"
 
 # Last-modified date (ISO 8601) of a file, from git history.
 # Falls back to "today" if the file has no git history yet (e.g. brand new).

@@ -16,12 +16,12 @@
    Nothing about the visitor is stored: no name, no IP, no device.
    ============================================================ */
 
-const REPO = "merikaboss/deutsch-ecke-merikaboss";
+const REPO = "merikalx/deutsch-ecke-merikalx";
 const BRANCH = "reviews";
 const FILE = "reviews.json";
 
 const ALLOWED_ORIGINS = [
-  "https://merikaboss.github.io",
+  "https://merikalx.github.io",
   "http://localhost:8788"
 ];
 
@@ -201,7 +201,7 @@ async function postReview(request, env, ctx, origin) {
         content: b64encode(JSON.stringify(list, null, 1)),
         branch: BRANCH,
         sha: sha || undefined,
-        committer: { name: "Deutsch Ecke reviews", email: "merikaboss@users.noreply.github.com" }
+        committer: { name: "Deutsch Ecke reviews", email: "MerikaLX@users.noreply.github.com" }
       })
     });
     if (res.ok) saved = list;
